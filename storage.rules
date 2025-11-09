@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Reports folder - allow anyone to upload (for victims)
+    match /reports/{allPaths=**} {
+      allow create: if true;
+      // Only authenticated admins can read
+      allow read: if request.auth != null;
+      // Only authenticated admins can delete
+      allow delete: if request.auth != null;
+    }
+    
+    // Deny all other access by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

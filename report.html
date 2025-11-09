@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Case - AI Photo Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt text-indigo-600 text-2xl mr-3"></i>
+                    <span class="text-xl font-bold text-gray-800">AI Photo Detector</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md font-medium transition-all duration-300">Home</a>
+                    <a href="user-login.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md font-medium transition-all duration-300 flex items-center">
+                        <i class="fas fa-user mr-2"></i>Login
+                    </a>
+                    <a href="report.html" class="bg-indigo-600 text-white px-6 py-2 rounded-full font-semibold shadow-md">Report Case</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Report Form Section -->
+    <section class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <div class="bg-indigo-600 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-upload text-2xl"></i>
+                    </div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-3">Report Your Case</h1>
+                    <p class="text-gray-600">Fill out the form below. All information is confidential and secure.</p>
+                </div>
+
+                <form id="reportForm" class="space-y-6">
+                    <!-- Victim Information -->
+                    <div class="border-l-4 border-indigo-600 pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Your Information</h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-user mr-2 text-indigo-600"></i>Your Full Name *
+                            </label>
+                            <input type="text" id="victimName" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-phone mr-2 text-indigo-600"></i>Your Phone Number *
+                            </label>
+                            <input type="tel" id="victimPhone" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="+91 XXXXX XXXXX">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-envelope mr-2 text-indigo-600"></i>Your Email Address *
+                        </label>
+                        <input type="email" id="victimEmail" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                            placeholder="your.email@example.com">
+                    </div>
+
+                    <!-- Blackmailer Information -->
+                    <div class="border-l-4 border-red-600 pl-4 mb-6 mt-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Blackmailer Information</h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-user-secret mr-2 text-red-600"></i>Blackmailer Name
+                            </label>
+                            <input type="text" id="blackmailerName" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="If known">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-phone mr-2 text-red-600"></i>Blackmailer Phone
+                            </label>
+                            <input type="tel" id="blackmailerPhone" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="If known">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fab fa-instagram mr-2 text-red-600"></i>Instagram ID
+                            </label>
+                            <input type="text" id="blackmailerInsta" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="@username">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-envelope mr-2 text-red-600"></i>Email ID
+                            </label>
+                            <input type="email" id="blackmailerEmail" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                                placeholder="If known">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-link mr-2 text-red-600"></i>Other Social Media Links
+                        </label>
+                        <input type="text" id="blackmailerSocial" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                            placeholder="Facebook, Twitter, etc.">
+                    </div>
+
+                    <!-- Case Details -->
+                    <div class="border-l-4 border-yellow-600 pl-4 mb-6 mt-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Case Details</h2>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-calendar mr-2 text-yellow-600"></i>When did this start?
+                        </label>
+                        <input type="date" id="incidentDate" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-comment-dots mr-2 text-yellow-600"></i>Describe the Situation *
+                        </label>
+                        <textarea id="caseDescription" required rows="5"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                            placeholder="Please provide details about what happened, how you're being blackmailed, and any other relevant information..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-money-bill-wave mr-2 text-yellow-600"></i>Amount Demanded (if any)
+                        </label>
+                        <input type="text" id="amountDemanded" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
+                            placeholder="e.g., ₹50,000">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-exclamation-triangle mr-2 text-yellow-600"></i>Have you contacted police?
+                        </label>
+                        <select id="policeContacted" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent">
+                            <option value="">Select an option</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                            <option value="planning">Planning to</option>
+                        </select>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="border-l-4 border-purple-600 pl-4 mb-6 mt-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Upload Evidence Photos</h2>
+                        <p class="text-gray-600 text-sm">Upload the photos being used for blackmail. You can upload multiple images.</p>
+                    </div>
+
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-indigo-600 transition">
+                        <input type="file" id="photoUpload" multiple accept="image/*" class="hidden">
+                        <label for="photoUpload" class="cursor-pointer">
+                            <i class="fas fa-cloud-upload-alt text-6xl text-indigo-600 mb-4 block"></i>
+                            <p class="text-lg font-semibold text-gray-700 mb-2">Click to upload photos</p>
+                            <p class="text-sm text-gray-500">or drag and drop</p>
+                            <p class="text-xs text-gray-400 mt-2">PNG, JPG, JPEG up to 10MB each</p>
+                        </label>
+                    </div>
+
+                    <div id="photoPreview" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4"></div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-6">
+                        <button type="submit" id="submitBtn"
+                            class="w-full bg-indigo-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit Report
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-gray-500 text-center mt-4">
+                        <i class="fas fa-lock mr-1"></i>Your information is encrypted and secure
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center transform transition-all">
+            <div class="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-green-600 text-4xl"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Report Submitted Successfully!</h2>
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-6 text-left">
+                <p class="text-blue-900 font-semibold mb-2">
+                    <i class="fas fa-robot mr-2"></i>AI is working on this problem
+                </p>
+                <p class="text-blue-800 text-sm">
+                    Our advanced AI system is analyzing your case. We will contact you soon with updates and guidance.
+                </p>
+            </div>
+            <p class="text-gray-600 mb-6">Your case ID: <span id="caseId" class="font-mono font-bold text-indigo-600"></span></p>
+            <button onclick="closeModal()" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="mb-2"><i class="fas fa-shield-alt mr-2"></i>AI Photo Detector</p>
+            <p class="text-gray-400 text-sm">Protecting victims, one case at a time.</p>
+            <p class="text-gray-500 text-xs mt-4">&copy; 2025 AI Photo Detector. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/report.js"></script>
+</body>
+</html>

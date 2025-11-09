@@ -1,0 +1,27 @@
+{
+  "name": "ai-photo-detector",
+  "version": "1.0.0",
+  "description": "AI-powered photo detection system to help victims of blackmail",
+  "main": "index.html",
+  "scripts": {
+    "serve": "firebase serve",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules,storage:rules",
+    "deploy:all": "firebase deploy --only hosting,firestore:rules,storage:rules",
+    "login": "firebase login",
+    "init": "firebase init"
+  },
+  "keywords": [
+    "firebase",
+    "ai",
+    "photo-detection",
+    "security",
+    "blackmail-protection"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  }
+}
