@@ -6,14 +6,14 @@ import { getDatabase } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBKrYH85aQspHKkH0WI9AYqCUD997pbWso",
-  authDomain: "ai-photo-detector.firebaseapp.com",
-  databaseURL: "https://ai-photo-detector-default-rtdb.firebaseio.com",
-  projectId: "ai-photo-detector",
-  storageBucket: "ai-photo-detector.firebasestorage.app",
-  messagingSenderId: "1080044213462",
-  appId: "1:1080044213462:web:4ebe3b7cadad83807b6577",
-  measurementId: "G-W6Z3V3P39E"
+  apiKey: "xxxxxx",
+  authDomain: "xxx",
+  databaseURL: "xxxx",
+  projectId: "xxx",
+  storageBucket: "xxxx",
+  messagingSenderId: "xxxxx",
+  appId: "xxxx",
+  measurementId: "xxxx"
 };
 
 // Initialize Firebase
